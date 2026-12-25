@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AGENT ZÉRO — Formation : laisser un agent qui travaille sans toi</title>
+<style>
+:root{--bg:#070d16;--card:#0f1a2c;--line:#22314a;--txt:#e9eff8;--dim:#93a6bf;--gold:#e2b453;--grn:#3ecf8e;--red:#ef6a6a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:26px;margin:8px 0 4px}
+h2{font-size:20px;margin:18px 0 8px}
+h3{font-size:16px;margin:16px 0 6px;color:var(--gold)}
+p{margin:8px 0}
+.banner{background:#2a1e0c;border:1px solid #8a6420;color:#ffe2b0;padding:9px 12px;border-radius:8px;font-size:13px}
+.sub{color:var(--dim);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.btn{display:inline-block;border:0;border-radius:9px;padding:11px 16px;font-size:15px;cursor:pointer;background:var(--gold);color:#1b1405;font-weight:700;margin:6px 6px 6px 0}
+.btn.sec{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.btn.go{background:var(--grn);color:#04140c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mod{cursor:pointer}
+.mod b{display:block;font-size:16px;margin:4px 0}
+.badge{display:inline-block;background:rgba(226,180,83,.14);border:1px solid rgba(226,180,83,.5);color:var(--gold);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.on{background:rgba(62,207,142,.15);border-color:var(--grn);color:var(--grn)}
+.bar{height:10px;background:#17263f;border-radius:99px;overflow:hidden;margin:8px 0}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--grn));width:0}
+.chk{display:block;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+.chk input{margin-right:8px}
+input[type=text],textarea{width:100%;padding:11px;border-radius:8px;border:1px solid var(--line);background:#0b1729;color:var(--txt);font-size:16px;font-family:inherit}
+#att{display:none;background:#fff;color:#101820;border:10px double #b8902f;border-radius:6px;padding:30px 26px;margin-top:16px}
+#att h2{font-family:Georgia,serif;font-size:24px;color:#0d2b4a;margin:0 0 4px;text-align:center}
+#att .nm{font-family:Georgia,serif;font-size:28px;font-weight:700;margin:12px 0;color:#0d2b4a;text-align:center}
+#att .sm{font-size:12px;color:#43536b}
+@media print{body{background:#fff;color:#000}.wrap{max-width:none}.noprint{display:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+ <div><h1>⚡ AGENT ZÉRO</h1><div class="sub">En 6 semaines, tu ne reçois pas un diplôme : tu laisses un agent qui travaille sans toi.</div></div>
+ <button class="btn sec noprint" onclick="goHome()">Accueil</button>
+</div>
+<div class="banner">Version bêta. L’attestation est une <b>attestation de fin de formation</b> : ce n’est ni un diplôme, ni une certification professionnelle. Les badges sont des preuves de travail déclarées par l’apprenant.</div>
+<div id="app"></div>
+</div>
+<script>
+var MOD=[
+{s:"S1",ic:"🗺️",t:"Comprendre l’IA générative et les agents",d:"4 h",obj:"Savoir ce qu’est un agent et choisir un vrai problème à automatiser.",
+lecons:[
+{t:"Ce qu’est un agent",p:["Un agent IA n’est pas un chat qui répond : c’est un programme qui reçoit un objectif, décide des étapes, utilise des outils (recherche, calcul, fichier) et rend un résultat.","Trois briques : un modèle, des instructions stables, des outils."]},
+{t:"Choisir un vrai problème",p:["Prends un processus répétitif que tu fais déjà à la main.","Écris qui le fait, combien de temps cela prend, où il bloque."]}
+],
+liv:"Carte d’un workflow à automatiser",
+crit:["J’ai décrit un processus réel, étape par étape.","J’ai listé les acteurs et leurs rôles.","J’ai nommé le point de blocage.","J’ai estimé le temps perdu chaque semaine."],
+b:{ic:"🥉",nom:"Bronze — Cartographe"}},
+{s:"S2",ic:"🧱",t:"Concevoir l’agent : rôle, outils, limites",d:"5 h",obj:"Écrire une spécification d’une page, avec critères d’échec.",
+lecons:[
+{t:"Spécifier avant de construire",p:["Une fiche tient sur une page : rôle de l’agent, entrées, sorties, outils autorisés, données interdites, critères d’échec.","Sans critère d’échec, un agent ne peut pas être jugé."]},
+{t:"La règle du passage à l’humain",p:["On écrit les cas où l’agent doit s’arrêter et demander à une personne : donnée manquante, enjeu juridique, santé, argent."]}
+],
+liv:"Fiche de spécification",
+crit:["Rôle de l’agent écrit en une phrase.","Entrées et sorties listées.","Outils autorisés et données interdites nommés.","Critères d’échec et cas de passage à l’humain écrits."],
+b:{ic:"🥈",nom:"Argent — Architecte d’agent"}},
+{s:"S3",ic:"🛠️",t:"Construire le prototype",d:"7 h",obj:"Un agent fonctionnel sur trois scénarios réels, avec journal de tests.",
+lecons:[
+{t:"Le prototype le plus court",p:["Un seul scénario, trois exemples réels, aucune fonctionnalité en plus.","Note chaque essai : entrée, sortie obtenue, attendu, verdict."]}
+],
+liv:"Agent fonctionnel v1",
+crit:["L’agent tourne sur un scénario réel.","Trois essais réels sont consignés.","Le journal de tests indique obtenu / attendu / verdict."],
+b:{ic:"🥇",nom:"Or — Builder"}},
+{s:"S4",ic:"🛡️",t:"Tester, sécuriser, documenter",d:"5 h",obj:"Chercher à casser son propre agent et écrire ses limites.",
+lecons:[
+{t:"Tester, c’est chercher à se casser",p:["Cas normal, cas limite, cas absurde. On garde le journal des limites : ce que l’agent ne sait pas faire."]},
+{t:"Sécurité et données",p:["Aucune donnée personnelle dans un outil non conforme. On documente biais, risques et garde-fous."]}
+],
+liv:"Rapport de tests et journal des limites",
+crit:["Cas normal, cas limite et cas absurde testés.","Risques et biais documentés.","Cas où l’agent doit passer la main à un humain écrits noir sur blanc."],
+b:{ic:"🛡️",nom:"Platine — Garde-fou"}},
+{s:"S5",ic:"📈",t:"Mesurer le ROI et packager l’offre",d:"5 h",obj:"Prouver le gain par des chiffres et écrire l’offre.",
+lecons:[
+{t:"Mesurer",p:["Temps avant / après, coût par tâche, nombre d’erreurs, taux de reprise humaine.","Pas de chiffre, pas de ROI."]},
+{t:"Packager l’offre",p:["Une phrase : pour qui, quel problème, quel résultat, quel prix, quelles limites."]}
+],
+liv:"Tableau de bord et offre commerciale",
+crit:["Temps avant et après mesurés.","Coût par tâche calculé.","Offre écrite : pour qui, problème, résultat, prix, limites."],
+b:null},
+{s:"S6",ic:"🎤",t:"Soutenance et mise en production",d:"4 h",obj:"Défendre l’agent devant un jury et le laisser tourner en réel.",
+lecons:[
+{t:"La soutenance en 20 minutes",p:["5 min de démonstration réelle, 5 min de logs et métriques, 5 min de limites et garde-fous, 5 min de questions.","Mention binaire : Agent validé ou Agent à retravailler. Pas de classement."]},
+{t:"La preuve d’usage",p:["Sept jours en production, des métriques, un retour d’un utilisateur réel. Le badge Noir archive ce travail."]}
+],
+liv:"Agent déployé + démonstration live",
+crit:["L’agent a tourné sept jours en production.","Métriques relevées et consignées.","Un retour d’un utilisateur réel est écrit.","La démonstration de 20 minutes est prête."],
+b:{ic:"🖤",nom:"Noir — Agent en production"}}
+];
+var JURY=[["Démonstration de l’agent en conditions réelles","5 min"],["Lecture des logs et des métriques","5 min"],["Limites et garde-fous","5 min"],["Questions du jury","5 min"]];
+var KEY="agentzero_v1";
+var S={name:"",agent:"",checks:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function app(){return document.getElementById("app");}
+function done(i){var m=MOD[i], c=S.checks[i]||{}, n=0; for(var j=0;j<m.crit.length;j++){if(c[j])n++;} return n===m.crit.length;}
+function nBadges(){var n=0;for(var i=0;i<MOD.length;i++){if(MOD[i].b && done(i))n++;}return n;}
+function goHome(){renderHome();}
+function renderHome(){
+ var nb=nBadges(), h="";
+ h+='<div class="card"><b>Ta progression : '+nb+' / 5 badges-preuves</b><div class="bar"><i style="width:'+Math.round(100*nb/5)+'%"></i></div><div class="sub">Enregistré uniquement dans ce navigateur. Chaque badge est une preuve déclarée : coche seulement ce que tu as vraiment fait.</div></div>';
+ h+='<div class="grid">';
+ for(var i=0;i<MOD.length;i++){var m=MOD[i], ok=done(i);
+  h+='<div class="card mod" onclick="openM('+i+')"><div class="sub">'+m.s+' · '+m.d+'</div><b>'+m.ic+' '+esc(m.t)+'</b><div class="sub">Livrable : '+esc(m.liv)+'</div><div style="margin-top:8px">'+(m.b?'<span class="badge '+(ok?'on':'')+'">'+(ok?'✔ ':'')+m.b.ic+' '+esc(m.b.nom)+'</span>':'<span class="sub">Pas de badge</span>')+'</div></div>';}
+ h+='</div>';
+ h+='<div class="card"><b>🎤 Grille de soutenance</b><div class="sub">Le script des 20 minutes et la mention binaire.</div><button class="btn" onclick="openJury()">Ouvrir la grille</button></div>';
+ h+='<div class="card"><b>📜 Attestation de fin de formation</b><div class="sub">Débloquée avec les 5 badges-preuves.</div><button class="btn'+(nb===5?' go':' sec')+'" onclick="openAtt()">Ouvrir l’attestation</button></div>';
+ h+='<div style="margin-top:18px"><button class="btn sec" onclick="clearAll()">Effacer ma progression</button></div>';
+ app().innerHTML=h; window.scrollTo(0,0);
+}
+function clearAll(){if(confirm("Effacer toute ta progression et ton nom enregistré ?")){S={name:"",agent:"",checks:{}};save();renderHome();}}
+function openM(i){
+ var m=MOD[i], h="";
+ h+='<div class="card"><div class="sub">'+m.s+' · '+m.d+'</div><h2>'+m.ic+' '+esc(m.t)+'</h2><p class="sub">Objectif : '+esc(m.obj)+'</p>';
+ for(var a=0;a<m.lecons.length;a++){var l=m.lecons[a]; h+='<h3>'+esc(l.t)+'</h3>'; for(var b=0;b<l.p.length;b++){h+='<p>'+l.p[b]+'</p>';}}
+ h+='</div>';
+ h+='<div class="card"><h2>Livrable : '+esc(m.liv)+'</h2><p class="sub">Coche chaque point quand c’est réellement fait.</p>';
+ var c=S.checks[i]||{};
+ for(var j=0;j<m.crit.length;j++){h+='<label class="chk"><input type="checkbox" '+(c[j]?'checked':'')+' onchange="toggle('+i+','+j+',this.checked)"> '+esc(m.crit[j])+'</label>';}
+ if(m.b){ h+='<p style="margin-top:10px">'+(done(i)?'<span class="badge on">✔ '+m.b.ic+' '+esc(m.b.nom)+' obtenu</span>':'<span class="badge">'+m.b.ic+' '+esc(m.b.nom)+' — à obtenir</span>')+'</p>'; } else { h+='<p class="sub">Ce module prépare le badge Noir (S6).</p>'; }
+ h+='<button class="btn sec" onclick="renderHome()">Retour à l’accueil</button></div>';
+ app().innerHTML=h; window.scrollTo(0,0);
+}
+function toggle(i,j,v){ if(!S.checks[i]) S.checks[i]={}; S.checks[i][j]=v; save(); openM(i); }
+function openJury(){
+ var h='<div class="card"><h2>🎤 Soutenance — 20 minutes</h2>';
+ for(var i=0;i<JURY.length;i++){h+='<p><b>'+esc(JURY[i][0])+'</b> — '+JURY[i][1]+'</p>';}
+ h+='<h3>Mention</h3><p><b>Agent validé</b> ou <b>Agent à retravailler</b>. Pas de classement, pas de note chiffrée.</p><h3>Jury</h3><p>Un expert métier, un praticien IA, un entrepreneur — des personnes réelles ; l’application ne remplace pas le jury.</p><button class="btn sec" onclick="renderHome()">Retour à l’accueil</button></div>';
+ app().innerHTML=h; window.scrollTo(0,0);
+}
+function openAtt(){
+ var nb=nBadges(), h="";
+ if(nb<5){h='<div class="card"><h2>📜 Attestation de fin de formation</h2><p>Il manque '+ (5-nb) +' badge(s)-preuve(s). Coche tous les critères des modules S1, S2, S3, S4 et S6 pour la débloquer.</p><button class="btn sec" onclick="renderHome()">Accueil</button></div>'; app().innerHTML=h; window.scrollTo(0,0); return;}
+ h='<div class="card noprint"><h2>📜 Ton attestation</h2><p class="sub">Écris ton nom et le nom de ton agent.</p><input type="text" id="nm" placeholder="Prénom Nom" value="'+esc(S.name||"")+'"><br><br><input type="text" id="ag" placeholder="Nom de l’agent" value="'+esc(S.agent||"")+'"><br><button class="btn go" onclick="makeAtt()">Afficher mon attestation</button></div><div id="att"></div>';
+ app().innerHTML=h; window.scrollTo(0,0);
+ if(S.name) makeAtt();
+}
+function dateFr(){try{return new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});}catch(e){return "";}}
+function makeAtt(){
+ var v=document.getElementById("nm").value.trim(); if(!v){alert("Écris ton nom pour générer l’attestation."); return;}
+ S.name=v; S.agent=(document.getElementById("ag").value||"").trim(); save();
+ document.getElementById("att").innerHTML='<div style="text-align:center;font-size:13px;letter-spacing:.18em;color:#8a6d1f">THERMOSCANAI ACADEMY · AGENT ZÉRO</div><h2>Attestation de fin de formation</h2><div class="nm">'+esc(S.name)+'</div><p>a terminé les six modules du parcours <b>AGENT ZÉRO</b> (environ 30 heures, dont 18 heures de pratique) et présente comme preuve d’usage l’agent <b>'+esc(S.agent||"(nom non renseigné)")+'</b>.</p><p><b>Compétences travaillées :</b> cartographie d’un processus, spécification d’un agent, prototypage, tests et garde-fous, mesure du gain, soutenance devant jury.</p><p><b>Modalités d’évaluation :</b> dossier de preuves vérifiable et soutenance de 20 minutes devant un jury humain ; mention binaire « Agent validé » ou « Agent à retravailler ».</p><p class="sm">Attestation délivrée le '+dateFr()+' par ThermoScanAI Academy — sur la base des éléments déclarés par l’apprenant.</p><p class="sm"><b>Attestation de fin de formation non diplômante.</b> Ce document ne constitue ni un diplôme, ni une certification professionnelle, ni une qualification reconnue par l’État.</p><div style="text-align:center"><button class="btn" onclick="window.print()">Imprimer / enregistrer en PDF</button></div>';
+ document.getElementById("att").style.display="block";
+}
+renderHome();
+</script>
+</body>
+</html>
